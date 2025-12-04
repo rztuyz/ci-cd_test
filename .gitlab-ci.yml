@@ -28,6 +28,6 @@ deploy:
     - shell
   script:
     - docker compose up -d --build
-  when: manual  
+  
 
   
