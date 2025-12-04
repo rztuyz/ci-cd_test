@@ -1,0 +1,8 @@
+services:
+  backend:
+    image: ci-cd-fastapi:latest
+    container_name: ci-cd-fastapi-container
+    ports:
+      - 80:8000
+    command: 'uv run main.py'  
+    

@@ -1,0 +1,32 @@
+stages:
+  - test
+  - build
+  - deploy
+
+
+test:
+  stage: test
+  tags:
+    - shell
+  script:
+    - uv sync --frozen
+    - uv run pytest -v
+
+
+build_docker:
+  stage: build
+  tags:
+    - shell
+  script:
+    - docker build -t ci-cd-fastapi .
+
+
+deploy:
+  stage: deploy
+  tags:
+    - shell
+  script:
+    - docker compose up -d --build
+  when: manual  
+
+  
