@@ -9,7 +9,6 @@ test:
   tags:
     - shell
   script:
-    - python3 -m pip install --user uv
     - export PATH="$HOME/.local/bin:$PATH"
     - uv sync --frozen
     - uv run pytest -v
