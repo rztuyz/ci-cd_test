@@ -4,4 +4,4 @@ services:
     container_name: ci-cd-fastapi-container
     ports:
       - 8000:8000
-    command: 'uv run main.py'  
+    
